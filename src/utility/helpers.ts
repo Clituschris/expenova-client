@@ -41,3 +41,7 @@ export const loadSlashScreen = (): Promise<void> => {
     setTimeout(resolve, 3000);
   });
 };
+
+export const formatAmount = (value: number) => {
+  return new Intl.NumberFormat('en-IN').format(value);
+};

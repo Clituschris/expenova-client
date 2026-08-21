@@ -78,5 +78,8 @@
     "success": {
       "passwordreset": "Password changed successfully"
     }
+  },
+  "app": {
+    "totalexpense": "Total Expense"
   }
 }

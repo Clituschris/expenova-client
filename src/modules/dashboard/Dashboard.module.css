@@ -1,0 +1,15 @@
+.container{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.bannerCard{
+    width: 60%;
+}
+
+@media (max-width: 768px) {
+
+    .bannerCard{
+        width: 100%;
+    }
+}

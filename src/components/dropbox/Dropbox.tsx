@@ -107,6 +107,7 @@ const getPortalRoot = (portalId?: string): HTMLElement => {
 const DropBox: FC<Props> = ({
   isOpen,
   targetRef,
+  centered,
   position = 'bottom-left',
   offset = DEFAULT_OFFSET,
   viewportPadding = DEFAULT_PADDING,
@@ -120,16 +121,28 @@ const DropBox: FC<Props> = ({
   const [isMeasured, setIsMeasured] = useState(false);
 
   const reposition = () => {
-    const target = targetRef.current;
     const popup = popupRef.current;
+    if (!popup) return;
 
-    if (!target || !popup) return;
-
-    const targetRect = target.getBoundingClientRect();
     const popupRect: Size = {
       width: popup.offsetWidth,
       height: popup.offsetHeight
     };
+
+    const target = targetRef?.current;
+
+    if (centered || !target) {
+      const centerCoords: Coords = {
+        top: window.innerHeight / 2 - popupRect.height / 2,
+        left: window.innerWidth / 2 - popupRect.width / 2
+      };
+
+      setCoords(clampToViewport(centerCoords, popupRect, viewportPadding));
+      setIsMeasured(true);
+      return;
+    }
+
+    const targetRect = target.getBoundingClientRect();
 
     const order = [position, ...FALLBACK_ORDER.filter((p) => p !== position)];
 
@@ -193,7 +206,7 @@ const DropBox: FC<Props> = ({
 
       if (
         popupRef.current?.contains(targetEl) ||
-        targetRef.current?.contains(targetEl)
+        targetRef?.current?.contains(targetEl)
       ) {
         return;
       }

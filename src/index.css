@@ -11,6 +11,9 @@
   --border-shadow:
     rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 1px 0px 0px 1px;
 
+  --card-border:
+    rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+
   /* colors */
   --black: hsl(0, 0%, 0%);
   --black-faded: hsla(0, 0%, 20%, 0.7);
@@ -23,15 +26,15 @@
 
   --theme: 250;
   --primary: hsl(var(--theme), 100%, 50%);
-  --primary-background: hsl(var(--theme), 35%, 95%);
+  --primary-background: hsl(var(--theme), 20%, 95%);
   --primary-faded: hsla(var(--theme), 100%, 99%);
   --primary-text: var(--white);
 
   --red: 0;
   --danger: hsl(var(--red), 100%, 50%);
-  --danger-background: hsl(var(--red), 35%, 95%);
+  --danger-background: hsl(var(--red), 20%, 95%);
 
   --green: 120;
   --success: hsl(var(--green), 100%, 50%);
-  --success-background: hsl(var(--green), 35%, 95%);
+  --success-background: hsl(var(--green), 20%, 95%);
 }

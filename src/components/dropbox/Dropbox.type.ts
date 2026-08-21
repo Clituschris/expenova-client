@@ -16,8 +16,9 @@ export type DropBoxPosition =
 
 export interface Props {
   isOpen: boolean;
-  targetRef: RefObject<HTMLElement | null>;
+  targetRef?: RefObject<HTMLElement | null>;
   position?: DropBoxPosition;
+  centered?: boolean;
   offset?: number;
   viewportPadding?: number;
   onClose?: () => void;

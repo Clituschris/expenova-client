@@ -1,0 +1,41 @@
+.container {
+  overflow-x: auto;
+  display: flex;
+  gap: 24px;
+  padding: 12px 2px;
+}
+
+.categoryCard {
+  display: flex;
+  justify-content: space-between;
+  flex: 0 0 180px;
+  box-shadow: var(--card-border);
+  padding: 12px;
+  border-radius: 4px;
+}
+
+.contentWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+.name {
+  font-size: var(--text-sm);
+}
+
+.iconWrapper {
+  height: 48px;
+  width: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: blue;
+  border-radius: 4px;
+}
